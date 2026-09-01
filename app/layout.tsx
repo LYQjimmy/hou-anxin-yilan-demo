@@ -2,8 +2,31 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://hou-anxin-yilan-demo.jimmy484002.chatgpt.site'),
   title: '候安心｜智慧候診導航',
   description: '以全模擬資料呈現跨院所候診比較、動態叫號區間與有效隊列重建的智慧醫療原型。',
+  openGraph: {
+    title: '候安心｜智慧候診導航',
+    description: '不是只看叫到幾號，而是知道還要等多久。',
+    url: 'https://hou-anxin-yilan-demo.jimmy484002.chatgpt.site',
+    siteName: '候安心',
+    locale: 'zh_TW',
+    type: 'website',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: '候安心｜智慧候診導航',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '候安心｜智慧候診導航',
+    description: '不是只看叫到幾號，而是知道還要等多久。',
+    images: ['/og.png'],
+  },
 };
 
 export default function RootLayout({
