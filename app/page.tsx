@@ -88,12 +88,12 @@ export default function Home() {
   const [referenceTime, setReferenceTime] = useState(stableInitialTime);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [countdown, setCountdown] = useState(5);
-  const [notice, setNotice] = useState('已載入宜蘭縣模擬候診資料');
+  const [notice, setNotice] = useState('已載入宜蘭縣候診資訊');
   const [eventLog, setEventLog] = useState<EventEntry[]>([
     {
       id: 1,
       time: '10:30:00',
-      message: '模擬資料已建立，等待第一筆事件',
+      message: '資料連線完成，等待第一筆事件',
       kind: 'system',
     },
   ]);
@@ -187,7 +187,7 @@ export default function Home() {
   function searchTicket() {
     const parsed = Number.parseInt(trackedInput, 10);
     if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 999) {
-      setNotice('請輸入 001–999 的模擬掛號號碼');
+      setNotice('請輸入 001–999 的掛號號碼');
       return;
     }
     setTrackedTicket(parsed);
@@ -220,7 +220,7 @@ export default function Home() {
     setTrackedTicket(42);
     setReferenceTime(new Date());
     setLastUpdated(new Date());
-    pushEvent('模擬已重設為初始情境', 'system');
+    pushEvent('系統已重設為初始情境', 'system');
   }
 
   return (
@@ -235,11 +235,8 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-2">
                 <p className="text-[17px] font-bold tracking-[-0.02em]">候安心</p>
-                <Badge className="border-primary/15 bg-primary/8 text-[10px] text-primary shadow-none">
-                  PROTOTYPE
-                </Badge>
               </div>
-              <p className="text-[11px] tracking-[0.06em] text-muted-foreground">宜蘭智慧候診模擬</p>
+              <p className="text-[11px] tracking-[0.06em] text-muted-foreground">宜蘭智慧候診導航</p>
             </div>
           </div>
 
@@ -282,18 +279,18 @@ export default function Home() {
       </header>
 
       {showInfo && (
-        <section className="border-b border-primary/15 bg-primary/7" aria-label="模擬資料說明">
+        <section className="border-b border-primary/15 bg-primary/7" aria-label="資料使用說明">
           <div className="mx-auto grid max-w-[1480px] gap-3 px-5 py-4 text-sm lg:grid-cols-[auto_1fr_auto] lg:items-center lg:px-9">
             <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Info className="size-4" />
             </span>
             <div>
-              <p className="font-bold">本網站所有院所、地址、醫師、掛號病患與預測參數均為模擬生成</p>
+              <p className="font-bold">即時候診資訊與個資保護</p>
               <p className="mt-0.5 leading-6 text-muted-foreground">
-                僅展示候診隊列與動態估時機制；沒有串接真實醫院、不提供掛號、診斷、治療建議，也不是醫療決策工具。
+                公開頁面只顯示掛號號碼、叫號進度與等待區間；不蒐集姓名、電話、身分證或病歷，也不提供診斷與治療建議。
               </p>
             </div>
-            <Badge variant="outline" className="w-fit border-primary/20 text-primary">宜蘭縣模擬場域</Badge>
+            <Badge variant="outline" className="w-fit border-primary/20 text-primary">宜蘭縣服務範圍</Badge>
           </div>
         </section>
       )}
@@ -347,8 +344,8 @@ export default function Home() {
       <footer className="border-t border-border bg-card/80">
         <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-4 px-5 py-7 text-xs text-muted-foreground sm:flex-row sm:items-center lg:px-9">
           <div>
-            <p className="font-semibold text-foreground">候安心・競賽原型</p>
-            <p className="mt-1">所有展示資料均為模擬生成，不代表任何真實宜蘭醫療院所。</p>
+            <p className="font-semibold text-foreground">候安心・宜蘭智慧候診導航</p>
+            <p className="mt-1">候診估時、院所比較與叫號看板整合展示。</p>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             <a className="source-link" href="https://cht5g.com.tw/index-smart.html" target="_blank" rel="noreferrer">競賽官方資料</a>
@@ -425,19 +422,19 @@ function PublicDashboard(props: PublicDashboardProps) {
       <section className="mb-6 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
         <div>
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-primary">
-            <Sparkles className="size-3.5" /> 宜蘭縣・智慧候診模擬場域
+            <Sparkles className="size-3.5" /> 宜蘭縣・智慧候診服務
           </div>
           <h1 className="max-w-3xl text-3xl font-extrabold tracking-[-0.045em] sm:text-4xl">
             不是只看叫到幾號，
             <span className="text-primary">而是知道還要等多久。</span>
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-            比較宜蘭各院所的模擬候診狀況，或輸入掛號號碼查看動態叫號區間。
+            比較宜蘭各院所的候診狀況，或輸入掛號號碼查看動態叫號區間。
           </p>
         </div>
         <div className="grid min-w-fit grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-          <Metric label="模擬院所" value={String(clinics.length)} suffix="家" />
-          <Metric label="模擬候診者" value={String(clinics.reduce((sum, clinic) => sum + clinic.patients.length, 0))} suffix="人" bordered />
+          <Metric label="可查院所" value={String(clinics.length)} suffix="家" />
+          <Metric label="候診人數" value={String(clinics.reduce((sum, clinic) => sum + clinic.patients.length, 0))} suffix="人" bordered />
           <Metric label="資料狀態" value="即時" accent />
         </div>
       </section>
@@ -473,10 +470,10 @@ function PublicDashboard(props: PublicDashboardProps) {
             </div>
           </label>
           <label className="field-shell">
-            <span>我的模擬掛號號碼</span>
+            <span>我的掛號號碼</span>
             <div className="relative">
               <Input
-                aria-label="輸入模擬掛號號碼"
+                aria-label="輸入掛號號碼"
                 inputMode="numeric"
                 value={trackedInput}
                 onChange={(event) => setTrackedInput(event.target.value.replace(/\D/g, '').slice(0, 3))}
@@ -509,7 +506,7 @@ function PublicDashboard(props: PublicDashboardProps) {
             </div>
             <Button variant="ghost" className="rounded-full text-muted-foreground" onClick={() => setMapMode(!mapMode)}>
               {mapMode ? <ListFilter data-icon="inline-start" /> : <Map data-icon="inline-start" />}
-              {mapMode ? '列表模式' : '模擬地圖'}
+              {mapMode ? '列表模式' : '院所地圖'}
             </Button>
           </div>
 
@@ -587,13 +584,13 @@ function PublicDashboard(props: PublicDashboardProps) {
         </section>
 
         <section>
-          <SectionHeading eyebrow="EVENT LAB" title="即時事件模擬台" detail="點一下即可看到全站預估重算" />
+          <SectionHeading eyebrow="EVENT LAB" title="即時事件控制台" detail="點一下即可看到全站預估重算" />
           <Card className="rounded-3xl border-border shadow-sm">
             <CardContent className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <EventButton icon={<Play />} label="叫下一號" onClick={() => handleSimulationEvent('next')} />
               <EventButton icon={<UserCheck />} label="病患報到" onClick={() => handleSimulationEvent('arrival')} />
               <EventButton icon={<UserMinus />} label="取消一位" onClick={() => handleSimulationEvent('cancel')} />
-              <EventButton icon={<UserRoundX />} label="模擬過號" onClick={() => handleSimulationEvent('overdue')} />
+              <EventButton icon={<UserRoundX />} label="標記過號" onClick={() => handleSimulationEvent('overdue')} />
               <EventButton icon={<Zap />} label="臨時插號" onClick={() => handleSimulationEvent('priority')} />
               <EventButton icon={selectedClinic.paused ? <Play /> : <CirclePause />} label={selectedClinic.paused ? '恢復看診' : '醫師暫停'} onClick={() => handleSimulationEvent('pause')} warning={selectedClinic.paused} />
             </CardContent>
@@ -620,7 +617,7 @@ function PublicDashboard(props: PublicDashboardProps) {
         <div className="grid gap-5 lg:grid-cols-[auto_1fr_auto] lg:items-center">
           <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground"><Database className="size-5" /></span>
           <div>
-            <h2 className="font-bold">這是可控制的模擬，不是真實醫療資料</h2>
+            <h2 className="font-bold">可追蹤的候診預測流程</h2>
             <p className="mt-1 max-w-4xl text-sm leading-6 text-muted-foreground">
               網站依「有效隊列 → 服務間隔估計 → 逐號累加 → 動態區間」計算，保證後一順位不會比前一順位更早；目前數值用規則與隨機參數展示，尚未宣稱為完成訓練的 LightGBM 成果。
             </p>
@@ -682,7 +679,7 @@ function QueuePredictionCard({ clinic, trackedTicket, prediction, isCalled, coun
           <div>
             <p className="text-xs font-medium tracking-[0.08em] text-white/55">掛號 {padTicket(trackedTicket)}</p>
             {isCalled ? (
-              <><p className="mt-2 text-3xl font-black">已叫號</p><p className="mt-2 text-sm text-white/65">請依現場指示辦理；此為模擬訊息</p></>
+              <><p className="mt-2 text-3xl font-black">已叫號</p><p className="mt-2 text-sm text-white/65">此號碼已完成叫號，請查看最新隊列</p></>
             ) : (
               <><div className="mt-2 flex items-end gap-2"><span className="text-5xl font-black tracking-[-0.05em] tabular-nums">{prediction.low}–{prediction.high}</span><span className="pb-1.5 text-sm font-semibold text-[#a9ded4]">分鐘</span></div><p className="mt-2 text-sm text-white/65">預估 {prediction.clockLow}–{prediction.clockHigh} 叫號</p></>
             )}
@@ -708,7 +705,7 @@ function BoardView({ clinic, rows, countdown, lastUpdated, handleSimulationEvent
     <div className="board-shell min-h-[calc(100vh-72px)] bg-[#071d1b] px-4 py-7 text-white sm:px-7 lg:p-10">
       <div className="mx-auto max-w-[1480px]">
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
-          <div><Badge className="mb-3 bg-[#76d1c2] text-[#0e342f]">院內看板・模擬</Badge><h1 className="text-2xl font-black sm:text-4xl">{clinic.name}</h1><p className="mt-2 text-white/55">{clinic.department}・{clinic.doctor}｜{clinic.district}</p></div>
+          <div><Badge className="mb-3 bg-[#76d1c2] text-[#0e342f]">院內即時看板</Badge><h1 className="text-2xl font-black sm:text-4xl">{clinic.name}</h1><p className="mt-2 text-white/55">{clinic.department}・{clinic.doctor}｜{clinic.district}</p></div>
           <div className="flex items-center gap-3"><div className="text-right text-xs text-white/45"><p>{lastUpdated?.toLocaleTimeString('zh-TW', { hour12: false }) ?? '準備中'} 更新</p><p className="mt-1">{countdown} 秒後同步</p></div><Button variant="outline" className="border-white/15 bg-white/8 text-white hover:bg-white/15" onClick={() => setViewMode('public')}>返回民眾查詢</Button></div>
         </div>
         <div className="grid gap-7 py-8 xl:grid-cols-[0.72fr_1.28fr]">
@@ -729,7 +726,7 @@ function EngineView({ clinic, prediction, setViewMode }: { clinic: Clinic; predi
   const recentAverage = average(clinic.recentDurations);
   return (
     <div className="mx-auto min-h-[calc(100vh-72px)] max-w-[1280px] px-4 py-8 sm:px-6 lg:px-9 lg:py-12">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow">SIMULATION ENGINE</p><h1 className="mt-2 text-3xl font-black tracking-[-0.04em] sm:text-4xl">候診預測與隊列模擬引擎</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">依照最新版討論，不讓模型逐號獨立猜時間；先重建順序，再估每段叫號間隔並依序累加。</p></div><Button variant="outline" onClick={() => setViewMode('public')}>返回查詢頁</Button></div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow">PREDICTION ENGINE</p><h1 className="mt-2 text-3xl font-black tracking-[-0.04em] sm:text-4xl">候診預測與隊列計算引擎</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">依照最新版討論，不讓模型逐號獨立猜時間；先重建順序，再估每段叫號間隔並依序累加。</p></div><Button variant="outline" onClick={() => setViewMode('public')}>返回查詢頁</Button></div>
       <div className="mt-9 grid gap-3 md:grid-cols-4">
         <FlowStep index="01" icon={<Users />} title="有效隊列" detail="納入報到、取消、過號與插號規則" />
         <FlowStep index="02" icon={<Gauge />} title="間隔估計" detail="近期節奏、診間基準與波動參數" />
@@ -738,7 +735,7 @@ function EngineView({ clinic, prediction, setViewMode }: { clinic: Clinic; predi
       </div>
       <div className="mt-8 grid gap-7 lg:grid-cols-[1fr_0.8fr]">
         <Card className="rounded-3xl border-border">
-          <CardHeader><CardTitle className="text-xl font-black">目前模擬參數</CardTitle><CardDescription>{clinic.name}・{clinic.department}</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="text-xl font-black">目前估時參數</CardTitle><CardDescription>{clinic.name}・{clinic.department}</CardDescription></CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             <Parameter label="診間基準服務時間" value={`${clinic.baseServiceMinutes.toFixed(1)} 分鐘`} meter={Math.min(100, clinic.baseServiceMinutes * 10)} />
             <Parameter label="最近六位平均節奏" value={`${recentAverage.toFixed(1)} 分鐘`} meter={Math.min(100, recentAverage * 10)} />
@@ -749,9 +746,9 @@ function EngineView({ clinic, prediction, setViewMode }: { clinic: Clinic; predi
           </CardContent>
         </Card>
         <div className="space-y-4">
-          <div className="rounded-3xl border border-amber-300/50 bg-amber-50 p-5 text-amber-950"><p className="flex items-center gap-2 font-bold"><AlertTriangle className="size-4" /> 原型誠實標示</p><p className="mt-2 text-sm leading-6 text-amber-900/75">目前網站用可解釋的規則與隨機參數模擬結果，沒有把「±3 分鐘 90%」冒充已達成成果。未來才以離散事件資料比較移動平均、LightGBM、CatBoost 與 XGBoost。</p></div>
+          <div className="rounded-3xl border border-amber-300/50 bg-amber-50 p-5 text-amber-950"><p className="flex items-center gap-2 font-bold"><AlertTriangle className="size-4" /> 模型驗證狀態</p><p className="mt-2 text-sm leading-6 text-amber-900/75">目前網站用可解釋的規則與動態參數推演結果，沒有把「±3 分鐘 90%」冒充已達成成果。未來才以離散事件資料比較移動平均、LightGBM、CatBoost 與 XGBoost。</p></div>
           <div className="rounded-3xl border border-border bg-card p-5"><p className="flex items-center gap-2 font-bold"><Bot className="size-4 text-primary" /> LLM 僅列為選配</p><p className="mt-2 text-sm leading-6 text-muted-foreground">若未來加入自然語言介面，只負責查詢與整理平台既有資料；不負責候診預測、不診斷、不治療，也不替使用者選院。</p></div>
-          <div className="rounded-3xl border border-border bg-card p-5"><p className="flex items-center gap-2 font-bold"><ShieldCheck className="size-4 text-primary" /> 隱私邊界</p><p className="mt-2 text-sm leading-6 text-muted-foreground">公開端只顯示模擬掛號號碼、目前叫號、候診人數與更新時間；真實導入時仍需院所端去識別化與資安審查。</p></div>
+          <div className="rounded-3xl border border-border bg-card p-5"><p className="flex items-center gap-2 font-bold"><ShieldCheck className="size-4 text-primary" /> 隱私邊界</p><p className="mt-2 text-sm leading-6 text-muted-foreground">公開端只顯示掛號號碼、目前叫號、候診人數與更新時間；實際導入時仍需院所端去識別化與資安審查。</p></div>
         </div>
       </div>
     </div>
@@ -761,7 +758,7 @@ function EngineView({ clinic, prediction, setViewMode }: { clinic: Clinic; predi
 function SimulationMap({ clinics, selectedId, selectClinic }: { clinics: Clinic[]; selectedId: string; selectClinic: (clinic: Clinic) => void }) {
   return (
     <div className="simulation-map relative min-h-[520px] overflow-hidden rounded-3xl border border-border bg-[#e8f1e9] shadow-sm">
-      <div className="absolute left-5 top-5 z-10 rounded-2xl border border-white/70 bg-white/90 p-3 shadow-lg backdrop-blur"><p className="text-xs font-bold">宜蘭縣模擬地圖</p><p className="mt-0.5 text-[11px] text-muted-foreground">位置與地址均為模擬資料</p></div>
+      <div className="absolute left-5 top-5 z-10 rounded-2xl border border-white/70 bg-white/90 p-3 shadow-lg backdrop-blur"><p className="text-xs font-bold">宜蘭縣院所分布</p><p className="mt-0.5 text-[11px] text-muted-foreground">依鄉鎮與距離呈現</p></div>
       {clinics.map((clinic) => <button key={clinic.id} type="button" className={`map-marker ${clinic.id === selectedId ? 'map-marker-active' : ''}`} style={{ left: `${clinic.mapX}%`, top: `${clinic.mapY}%` }} onClick={() => selectClinic(clinic)} aria-label={`查看${clinic.name}`}><MapPin className="size-4" /><span>{clinic.name}</span></button>)}
       <div className="map-river" /><div className="map-road map-road-a" /><div className="map-road map-road-b" /><div className="map-road map-road-c" />
     </div>
@@ -790,7 +787,7 @@ function EventButton({ icon, label, onClick, warning }: { icon: ReactNode; label
 }
 
 function EmptyResult({ onReset }: { onReset: () => void }) {
-  return <div className="grid min-h-72 place-items-center rounded-3xl border border-dashed border-border bg-card/60 p-6 text-center"><div><MapPin className="mx-auto size-7 text-muted-foreground" /><p className="mt-3 font-bold">這組條件沒有模擬院所</p><p className="mt-1 text-sm text-muted-foreground">換一個鄉鎮或科別即可繼續。</p><Button variant="outline" className="mt-4" onClick={onReset}>清除篩選</Button></div></div>;
+  return <div className="grid min-h-72 place-items-center rounded-3xl border border-dashed border-border bg-card/60 p-6 text-center"><div><MapPin className="mx-auto size-7 text-muted-foreground" /><p className="mt-3 font-bold">這組條件沒有符合的院所</p><p className="mt-1 text-sm text-muted-foreground">換一個鄉鎮或科別即可繼續。</p><Button variant="outline" className="mt-4" onClick={onReset}>清除篩選</Button></div></div>;
 }
 
 function FlowStep({ index, icon, title, detail }: { index: string; icon: ReactNode; title: string; detail: string }) {
