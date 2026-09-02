@@ -97,8 +97,6 @@ export default function Home() {
       kind: 'system',
     },
   ]);
-  const selectedIdRef = useRef(selectedId);
-  const pulseCountRef = useRef(0);
   const eventIdRef = useRef(2);
 
   const selectedClinic = clinics.find((clinic) => clinic.id === selectedId) ?? clinics[0];
@@ -132,10 +130,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    selectedIdRef.current = selectedId;
-  }, [selectedId]);
-
-  useEffect(() => {
     const now = new Date();
     setReferenceTime(now);
     setLastUpdated(now);
@@ -145,25 +139,14 @@ export default function Home() {
     }, 1_000);
 
     const updateTimer = window.setInterval(() => {
-      pulseCountRef.current += 1;
-      const shouldAutoCall = pulseCountRef.current % 4 === 0;
       setClinics((currentClinics) =>
-        currentClinics.map((clinic) => {
-          if (clinic.id === selectedIdRef.current && shouldAutoCall && !clinic.paused) {
-            return simulateEvent(clinic, 'next').clinic;
-          }
-          return pulseClinic(clinic).clinic;
-        }),
+        currentClinics.map((clinic) => pulseClinic(clinic, 5).clinic),
       );
       const updateTime = new Date();
       setReferenceTime(updateTime);
       setLastUpdated(updateTime);
       setCountdown(5);
-      if (shouldAutoCall) {
-        pushEvent('接收自動叫號事件，已重建有效隊列', 'next');
-      } else {
-        setNotice('近期叫號節奏已更新，預估區間重新計算');
-      }
+      setNotice('候診進度已同步；無新事件時預估將平滑更新');
     }, 5_000);
 
     return () => {
@@ -619,7 +602,7 @@ function PublicDashboard(props: PublicDashboardProps) {
           <div>
             <h2 className="font-bold">可追蹤的候診預測流程</h2>
             <p className="mt-1 max-w-4xl text-sm leading-6 text-muted-foreground">
-              網站依「有效隊列 → 服務間隔估計 → 逐號累加 → 動態區間」計算，保證後一順位不會比前一順位更早；目前數值用規則與隨機參數展示，尚未宣稱為完成訓練的 LightGBM 成果。
+              網站依「有效隊列 → 服務間隔估計 → 逐號累加 → 動態區間」計算；每 5 秒只累積 5 秒看診進度，只有叫號、報到、取消、過號、插號或暫停等事件才會重建隊列。
             </p>
           </div>
           <Button variant="outline" className="rounded-xl" onClick={() => setViewMode('engine')}>查看計算方式 <ArrowUpRight data-icon="inline-end" /></Button>

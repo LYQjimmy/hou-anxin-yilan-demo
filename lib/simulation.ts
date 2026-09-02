@@ -19,6 +19,7 @@ export type Clinic = {
   patients: Patient[];
   baseServiceMinutes: number;
   recentDurations: number[];
+  serviceElapsedMinutes: number;
   variability: number;
   paused: boolean;
   servedToday: number;
@@ -49,7 +50,7 @@ export type SimulationEvent =
   | 'priority'
   | 'pause';
 
-const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations'>[] = [
+const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceElapsedMinutes'>[] = [
   {
     id: 'green-field',
     name: '雲杉家庭診所',
@@ -212,19 +213,28 @@ function buildDurations(base: number, variability: number, seed: number): number
 }
 
 export function createInitialClinics(): Clinic[] {
-  return clinicDefinitions.map((definition, index) => ({
-    ...definition,
-    patients: buildPatients(definition.currentNumber + 1, 9 + ((index * 3) % 11), index),
-    recentDurations: buildDurations(
+  return clinicDefinitions.map((definition, index) => {
+    const recentDurations = buildDurations(
       definition.baseServiceMinutes,
       definition.variability,
       index,
-    ),
-  }));
+    );
+
+    return {
+      ...definition,
+      patients: buildPatients(definition.currentNumber + 1, 9 + ((index * 3) % 11), index),
+      recentDurations,
+      serviceElapsedMinutes: definition.baseServiceMinutes * (0.18 + (index % 4) * 0.09),
+    };
+  });
 }
 
 export function average(values: number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1);
+}
+
+function serviceIntervalForClinic(clinic: Clinic): number {
+  return average(clinic.recentDurations) * 0.68 + clinic.baseServiceMinutes * 0.32;
 }
 
 export function effectiveQueue(clinic: Clinic): Patient[] {
@@ -262,13 +272,19 @@ export function estimateForTicket(
   const unreportedAhead = clinic.patients.filter(
     (candidate) => candidate.status === 'unreported' && candidate.ticket < ticket,
   ).length;
-  const recentAverage = average(clinic.recentDurations);
-  const predictedInterval = recentAverage * 0.68 + clinic.baseServiceMinutes * 0.32;
+  const predictedInterval = serviceIntervalForClinic(clinic);
   const uncertainArrivals = unreportedAhead * 0.42 * predictedInterval;
   const pauseBuffer = clinic.paused ? 13 : 0;
+  const completedCurrentService = Math.min(
+    clinic.serviceElapsedMinutes,
+    predictedInterval * 0.98,
+  );
   const expected = Math.max(
-    1,
-    predictedInterval * (effectiveAhead + 0.72) + uncertainArrivals + pauseBuffer,
+    0.5,
+    predictedInterval * (effectiveAhead + 0.72) +
+      uncertainArrivals +
+      pauseBuffer -
+      completedCurrentService,
   );
   const spread = Math.max(
     2,
@@ -276,8 +292,10 @@ export function estimateForTicket(
       unreportedAhead * 0.75 +
       (clinic.paused ? 5 : 0),
   );
-  const low = Math.max(1, Math.floor(expected - spread));
-  const high = Math.max(low + 2, Math.ceil(expected + spread));
+  const lowExact = Math.max(0.5, expected - spread);
+  const highExact = Math.max(lowExact + 1.5, expected + spread);
+  const low = Math.max(1, Math.floor(lowExact));
+  const high = Math.max(low + 2, Math.ceil(highExact));
   const reliability = Math.round(
     clamp(
       96 - clinic.variability * 5.6 - effectiveAhead * 0.82 - unreportedAhead * 1.8 -
@@ -294,8 +312,8 @@ export function estimateForTicket(
     reliability,
     effectiveAhead,
     unreportedAhead,
-    clockLow: addMinutes(referenceTime, low),
-    clockHigh: addMinutes(referenceTime, high),
+    clockLow: addMinutes(referenceTime, lowExact),
+    clockHigh: addMinutes(referenceTime, highExact),
   };
 }
 
@@ -319,28 +337,41 @@ export function nowRegistrationEstimate(
   return estimateForTicket(clinic, nextTicket, referenceTime);
 }
 
-export function pulseClinic(clinic: Clinic): { clinic: Clinic; message?: string } {
-  const drift = (Math.random() - 0.5) * clinic.variability * 0.48;
-  const nextDuration = round1(
-    clamp(average(clinic.recentDurations) + drift, 2.2, clinic.baseServiceMinutes * 2.3),
-  );
-  let nextClinic: Clinic = {
-    ...clinic,
-    recentDurations: [...clinic.recentDurations.slice(-5), nextDuration],
+export function pulseClinic(
+  clinic: Clinic,
+  elapsedSeconds = 5,
+): { clinic: Clinic; message?: string } {
+  if (clinic.paused) return { clinic };
+
+  const elapsedMinutes = clamp(elapsedSeconds, 0, 30) / 60;
+  const serviceInterval = serviceIntervalForClinic(clinic);
+  const serviceElapsedMinutes = clinic.serviceElapsedMinutes + elapsedMinutes;
+
+  if (serviceElapsedMinutes < serviceInterval) {
+    return { clinic: { ...clinic, serviceElapsedMinutes } };
+  }
+
+  const called = effectiveQueue(clinic)[0];
+  if (!called) {
+    return {
+      clinic: {
+        ...clinic,
+        serviceElapsedMinutes: Math.min(serviceElapsedMinutes, serviceInterval),
+      },
+    };
+  }
+
+  return {
+    clinic: {
+      ...clinic,
+      currentNumber: called.ticket,
+      patients: clinic.patients.filter((patient) => patient.ticket !== called.ticket),
+      recentDurations: [...clinic.recentDurations.slice(-5), round1(serviceInterval)],
+      serviceElapsedMinutes: Math.max(0, serviceElapsedMinutes - serviceInterval),
+      servedToday: clinic.servedToday + 1,
+    },
+    message: `叫號 ${padTicket(called.ticket)}，後續預估已向前更新`,
   };
-
-  if (!clinic.paused && Math.random() < 0.18) {
-    const result = simulateEvent(nextClinic, 'next');
-    return { clinic: result.clinic, message: result.message };
-  }
-
-  if (Math.random() < 0.08) {
-    const result = simulateEvent(nextClinic, 'arrival');
-    nextClinic = result.clinic;
-    return { clinic: nextClinic, message: result.message };
-  }
-
-  return { clinic: nextClinic };
 }
 
 export function simulateEvent(
@@ -373,6 +404,7 @@ export function simulateEvent(
         currentNumber: called.ticket,
         patients: clinic.patients.filter((patient) => patient.ticket !== called.ticket),
         recentDurations: [...clinic.recentDurations.slice(-5), duration],
+        serviceElapsedMinutes: 0,
         servedToday: clinic.servedToday + 1,
       },
       message: `叫號 ${padTicket(called.ticket)}，後續預估已向前更新`,
