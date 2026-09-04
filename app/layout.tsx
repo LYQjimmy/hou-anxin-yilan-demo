@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hou-anxin-yilan-demo.jimmy484002.chatgpt.site'),
-  title: '候安心｜智慧候診導航',
-  description: '提供宜蘭跨院所候診比較、動態叫號區間與有效隊列重建的智慧候診導航。',
+  metadataBase: new URL(
+    'https://hou-anxin-yilan-demo.jimmy484002.chatgpt.site',
+  ),
+  title: '候安心｜智慧候診概念驗證版',
+  description:
+    '以模擬資料展示跨院所候診比較、動態叫號區間、隱私分層與有效隊列重建。',
   openGraph: {
-    title: '候安心｜智慧候診導航',
-    description: '不是只看叫到幾號，而是知道還要等多久。',
+    title: '候安心｜智慧候診概念驗證版',
+    description: '競賽 Prototype：不是只看叫到幾號，而是知道還要等多久。',
     url: 'https://hou-anxin-yilan-demo.jimmy484002.chatgpt.site',
     siteName: '候安心',
     locale: 'zh_TW',
@@ -23,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '候安心｜智慧候診導航',
-    description: '不是只看叫到幾號，而是知道還要等多久。',
+    title: '候安心｜智慧候診概念驗證版',
+    description: '競賽 Prototype：不是只看叫到幾號，而是知道還要等多久。',
     images: ['/og.png'],
   },
 };

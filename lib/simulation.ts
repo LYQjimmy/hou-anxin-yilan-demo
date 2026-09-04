@@ -1,4 +1,9 @@
-export type QueueStatus = 'reported' | 'unreported' | 'overdue' | 'priority';
+export type QueueStatus =
+  | 'reported'
+  | 'unreported'
+  | 'overdue'
+  | 'priority'
+  | 'cancelled';
 
 export type Patient = {
   ticket: number;
@@ -8,11 +13,12 @@ export type Patient = {
 export type Clinic = {
   id: string;
   name: string;
-  kind: '診所' | '區域醫院' | '聯合醫院';
+  kind: '基層診所' | '地區醫院' | '區域醫院';
   region: '宜蘭縣';
   district: string;
   department: '家醫科' | '骨科' | '耳鼻喉科' | '小兒科';
   doctor: string;
+  serviceTags: string[];
   address: string;
   distanceKm: number;
   currentNumber: number;
@@ -31,7 +37,6 @@ export type Prediction = {
   low: number;
   high: number;
   expected: number;
-  reliability: number;
   effectiveAhead: number;
   unreportedAhead: number;
   clockLow: string;
@@ -42,6 +47,10 @@ export type QueueRow = Patient & {
   prediction: Prediction;
 };
 
+export type TechnicalQueueRow = Patient & {
+  prediction: Prediction | null;
+};
+
 export type SimulationEvent =
   | 'next'
   | 'arrival'
@@ -50,15 +59,19 @@ export type SimulationEvent =
   | 'priority'
   | 'pause';
 
-const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceElapsedMinutes'>[] = [
+const clinicDefinitions: Omit<
+  Clinic,
+  'patients' | 'recentDurations' | 'serviceElapsedMinutes'
+>[] = [
   {
     id: 'green-field',
     name: '雲杉家庭診所',
-    kind: '診所',
+    kind: '基層診所',
     region: '宜蘭縣',
     district: '宜蘭市',
     department: '家醫科',
     doctor: '林醫師',
+    serviceTags: ['一般門診', '慢性病追蹤'],
     address: '宜蘭市城東生活圈',
     distanceKm: 0.8,
     currentNumber: 36,
@@ -72,11 +85,12 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
   {
     id: 'peace-united',
     name: '星禾聯合醫院',
-    kind: '聯合醫院',
+    kind: '地區醫院',
     region: '宜蘭縣',
     district: '羅東鎮',
     department: '家醫科',
     doctor: '陳醫師',
+    serviceTags: ['整合門診', '無障礙服務'],
     address: '羅東鎮北成生活圈',
     distanceKm: 2.1,
     currentNumber: 52,
@@ -95,6 +109,7 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
     district: '冬山鄉',
     department: '家醫科',
     doctor: '王醫師',
+    serviceTags: ['社區照護', '成人健檢'],
     address: '冬山鄉梅花生活圈',
     distanceKm: 3.4,
     currentNumber: 19,
@@ -108,11 +123,12 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
   {
     id: 'clear-heart',
     name: '青霧復健診所',
-    kind: '診所',
+    kind: '基層診所',
     region: '宜蘭縣',
     district: '礁溪鄉',
     department: '骨科',
     doctor: '蔡醫師',
+    serviceTags: ['骨科門診', '復健諮詢'],
     address: '礁溪鄉溫泉生活圈',
     distanceKm: 2.8,
     currentNumber: 27,
@@ -126,11 +142,12 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
   {
     id: 'north-star',
     name: '晴芽兒科診所',
-    kind: '診所',
+    kind: '基層診所',
     region: '宜蘭縣',
     district: '五結鄉',
     department: '小兒科',
     doctor: '許醫師',
+    serviceTags: ['兒童門診', '友善候診'],
     address: '五結鄉親河生活圈',
     distanceKm: 4.1,
     currentNumber: 41,
@@ -144,11 +161,12 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
   {
     id: 'sunny-river',
     name: '海棠耳鼻喉科',
-    kind: '診所',
+    kind: '基層診所',
     region: '宜蘭縣',
     district: '蘇澳鎮',
     department: '耳鼻喉科',
     doctor: '周醫師',
+    serviceTags: ['耳鼻喉門診', '預約優先'],
     address: '蘇澳鎮港灣生活圈',
     distanceKm: 5.2,
     currentNumber: 63,
@@ -162,11 +180,12 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
   {
     id: 'banqiao-care',
     name: '稻光家庭診所',
-    kind: '診所',
+    kind: '基層診所',
     region: '宜蘭縣',
     district: '員山鄉',
     department: '家醫科',
     doctor: '黃醫師',
+    serviceTags: ['家庭醫學', '高齡友善'],
     address: '員山鄉深溝生活圈',
     distanceKm: 7.6,
     currentNumber: 32,
@@ -185,6 +204,7 @@ const clinicDefinitions: Omit<Clinic, 'patients' | 'recentDurations' | 'serviceE
     district: '壯圍鄉',
     department: '骨科',
     doctor: '吳醫師',
+    serviceTags: ['骨科門診', '影像檢查'],
     address: '壯圍鄉濱海生活圈',
     distanceKm: 1.9,
     currentNumber: 46,
@@ -206,7 +226,11 @@ function buildPatients(start: number, count: number, seed: number): Patient[] {
   });
 }
 
-function buildDurations(base: number, variability: number, seed: number): number[] {
+function buildDurations(
+  base: number,
+  variability: number,
+  seed: number,
+): number[] {
   return Array.from({ length: 6 }, (_, index) =>
     round1(Math.max(2.2, base + Math.sin(index + seed) * variability * 0.72)),
   );
@@ -222,23 +246,34 @@ export function createInitialClinics(): Clinic[] {
 
     return {
       ...definition,
-      patients: buildPatients(definition.currentNumber + 1, 9 + ((index * 3) % 11), index),
+      patients: buildPatients(
+        definition.currentNumber + 1,
+        9 + ((index * 3) % 11),
+        index,
+      ),
       recentDurations,
-      serviceElapsedMinutes: definition.baseServiceMinutes * (0.18 + (index % 4) * 0.09),
+      serviceElapsedMinutes:
+        definition.baseServiceMinutes * (0.18 + (index % 4) * 0.09),
     };
   });
 }
 
 export function average(values: number[]): number {
-  return values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1);
+  return (
+    values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1)
+  );
 }
 
 function serviceIntervalForClinic(clinic: Clinic): number {
-  return average(clinic.recentDurations) * 0.68 + clinic.baseServiceMinutes * 0.32;
+  return (
+    average(clinic.recentDurations) * 0.68 + clinic.baseServiceMinutes * 0.32
+  );
 }
 
 export function effectiveQueue(clinic: Clinic): Patient[] {
-  const priority = clinic.patients.filter((patient) => patient.status === 'priority');
+  const priority = clinic.patients.filter(
+    (patient) => patient.status === 'priority',
+  );
   const reported = clinic.patients
     .filter((patient) => patient.status === 'reported')
     .sort((a, b) => a.ticket - b.ticket);
@@ -257,12 +292,16 @@ export function effectiveQueue(clinic: Clinic): Patient[] {
 export function estimateForTicket(
   clinic: Clinic,
   ticket: number,
-  referenceTime = new Date(),
+  referenceTime: Date,
 ): Prediction {
   const queue = effectiveQueue(clinic);
-  const patient = clinic.patients.find((candidate) => candidate.ticket === ticket);
-  const queueIndex = queue.findIndex((candidate) => candidate.ticket === ticket);
-  const isFutureTicket = !patient;
+  const patient = clinic.patients.find(
+    (candidate) => candidate.ticket === ticket,
+  );
+  const queueIndex = queue.findIndex(
+    (candidate) => candidate.ticket === ticket,
+  );
+  const isFutureTicket = !patient || patient.status === 'cancelled';
   const assumedIndex = isFutureTicket
     ? queue.length
     : patient?.status === 'unreported'
@@ -270,7 +309,8 @@ export function estimateForTicket(
       : Math.max(0, queueIndex);
   const effectiveAhead = Math.max(0, assumedIndex);
   const unreportedAhead = clinic.patients.filter(
-    (candidate) => candidate.status === 'unreported' && candidate.ticket < ticket,
+    (candidate) =>
+      candidate.status === 'unreported' && candidate.ticket < ticket,
   ).length;
   const predictedInterval = serviceIntervalForClinic(clinic);
   const uncertainArrivals = unreportedAhead * 0.42 * predictedInterval;
@@ -296,20 +336,10 @@ export function estimateForTicket(
   const highExact = Math.max(lowExact + 1.5, expected + spread);
   const low = Math.max(1, Math.floor(lowExact));
   const high = Math.max(low + 2, Math.ceil(highExact));
-  const reliability = Math.round(
-    clamp(
-      96 - clinic.variability * 5.6 - effectiveAhead * 0.82 - unreportedAhead * 1.8 -
-        (clinic.paused ? 13 : 0),
-      52,
-      94,
-    ),
-  );
-
   return {
     low,
     high,
     expected: round1(expected),
-    reliability,
     effectiveAhead,
     unreportedAhead,
     clockLow: addMinutes(referenceTime, lowExact),
@@ -317,7 +347,7 @@ export function estimateForTicket(
   };
 }
 
-export function queueRows(clinic: Clinic, referenceTime = new Date()): QueueRow[] {
+export function queueRows(clinic: Clinic, referenceTime: Date): QueueRow[] {
   return effectiveQueue(clinic)
     .slice(0, 9)
     .map((patient) => ({
@@ -326,9 +356,29 @@ export function queueRows(clinic: Clinic, referenceTime = new Date()): QueueRow[
     }));
 }
 
+export function technicalQueueRows(
+  clinic: Clinic,
+  referenceTime: Date,
+): TechnicalQueueRow[] {
+  return [...clinic.patients]
+    .sort((a, b) => {
+      if (a.status === 'priority' && b.status !== 'priority') return -1;
+      if (b.status === 'priority' && a.status !== 'priority') return 1;
+      return a.ticket - b.ticket;
+    })
+    .slice(0, 12)
+    .map((patient) => ({
+      ...patient,
+      prediction:
+        patient.status === 'cancelled'
+          ? null
+          : estimateForTicket(clinic, patient.ticket, referenceTime),
+    }));
+}
+
 export function nowRegistrationEstimate(
   clinic: Clinic,
-  referenceTime = new Date(),
+  referenceTime: Date,
 ): Prediction {
   const nextTicket = Math.max(
     clinic.currentNumber + 1,
@@ -365,9 +415,17 @@ export function pulseClinic(
     clinic: {
       ...clinic,
       currentNumber: called.ticket,
-      patients: clinic.patients.filter((patient) => patient.ticket !== called.ticket),
-      recentDurations: [...clinic.recentDurations.slice(-5), round1(serviceInterval)],
-      serviceElapsedMinutes: Math.max(0, serviceElapsedMinutes - serviceInterval),
+      patients: clinic.patients.filter(
+        (patient) => patient.ticket !== called.ticket,
+      ),
+      recentDurations: [
+        ...clinic.recentDurations.slice(-5),
+        round1(serviceInterval),
+      ],
+      serviceElapsedMinutes: Math.max(
+        0,
+        serviceElapsedMinutes - serviceInterval,
+      ),
       servedToday: clinic.servedToday + 1,
     },
     message: `叫號 ${padTicket(called.ticket)}，後續預估已向前更新`,
@@ -382,7 +440,9 @@ export function simulateEvent(
     const paused = !clinic.paused;
     return {
       clinic: { ...clinic, paused },
-      message: paused ? '醫師暫停看診，預測區間已放寬' : '醫師恢復看診，已重新計算隊列',
+      message: paused
+        ? '醫師暫停看診，預測區間已放寬'
+        : '醫師恢復看診，已重新計算隊列',
     };
   }
 
@@ -393,7 +453,8 @@ export function simulateEvent(
     if (!called) return { clinic, message: '目前沒有可叫號的已報到病患' };
     const duration = round1(
       clamp(
-        clinic.baseServiceMinutes + (Math.random() - 0.5) * clinic.variability * 2,
+        clinic.baseServiceMinutes +
+          (Math.random() - 0.5) * clinic.variability * 2,
         2.2,
         14,
       ),
@@ -402,7 +463,9 @@ export function simulateEvent(
       clinic: {
         ...clinic,
         currentNumber: called.ticket,
-        patients: clinic.patients.filter((patient) => patient.ticket !== called.ticket),
+        patients: clinic.patients.filter(
+          (patient) => patient.ticket !== called.ticket,
+        ),
         recentDurations: [...clinic.recentDurations.slice(-5), duration],
         serviceElapsedMinutes: 0,
         servedToday: clinic.servedToday + 1,
@@ -412,13 +475,17 @@ export function simulateEvent(
   }
 
   if (event === 'arrival') {
-    const arrival = clinic.patients.find((patient) => patient.status === 'unreported');
+    const arrival = clinic.patients.find(
+      (patient) => patient.status === 'unreported',
+    );
     if (!arrival) return { clinic, message: '目前沒有未報到病患可完成報到' };
     return {
       clinic: {
         ...clinic,
         patients: clinic.patients.map((patient) =>
-          patient.ticket === arrival.ticket ? { ...patient, status: 'reported' } : patient,
+          patient.ticket === arrival.ticket
+            ? { ...patient, status: 'reported' }
+            : patient,
         ),
       },
       message: `${padTicket(arrival.ticket)} 號完成報到，已加入有效隊列`,
@@ -426,37 +493,52 @@ export function simulateEvent(
   }
 
   if (event === 'cancel') {
-    const candidates = clinic.patients.filter((patient) => patient.status !== 'priority');
+    const candidates = clinic.patients.filter(
+      (patient) =>
+        patient.status !== 'priority' && patient.status !== 'cancelled',
+    );
     const cancelled = candidates[Math.min(3, candidates.length - 1)];
     if (!cancelled) return { clinic, message: '目前沒有可取消的候診號碼' };
     return {
       clinic: {
         ...clinic,
-        patients: clinic.patients.filter((patient) => patient.ticket !== cancelled.ticket),
+        patients: clinic.patients.map((patient) =>
+          patient.ticket === cancelled.ticket
+            ? { ...patient, status: 'cancelled' }
+            : patient,
+        ),
       },
       message: `${padTicket(cancelled.ticket)} 號取消，後續等待時間已縮短`,
     };
   }
 
   if (event === 'overdue') {
-    const overdue = effectiveQueue(clinic).find((patient) => patient.status === 'reported');
+    const overdue = effectiveQueue(clinic).find(
+      (patient) => patient.status === 'reported',
+    );
     if (!overdue) return { clinic, message: '目前沒有可標記過號的病患' };
     return {
       clinic: {
         ...clinic,
         patients: clinic.patients.map((patient) =>
-          patient.ticket === overdue.ticket ? { ...patient, status: 'overdue' } : patient,
+          patient.ticket === overdue.ticket
+            ? { ...patient, status: 'overdue' }
+            : patient,
         ),
       },
       message: `${padTicket(overdue.ticket)} 號過號，已依候診規則重新排序`,
     };
   }
 
-  const nextTicket = Math.max(...clinic.patients.map((patient) => patient.ticket), 0) + 1;
+  const nextTicket =
+    Math.max(...clinic.patients.map((patient) => patient.ticket), 0) + 1;
   return {
     clinic: {
       ...clinic,
-      patients: [{ ticket: nextTicket, status: 'priority' }, ...clinic.patients],
+      patients: [
+        { ticket: nextTicket, status: 'priority' },
+        ...clinic.patients,
+      ],
     },
     message: `臨時插號 ${padTicket(nextTicket)}，預測區間已重新計算`,
   };
@@ -467,6 +549,7 @@ export function padTicket(ticket: number): string {
 }
 
 export function statusLabel(status: QueueStatus): string {
+  if (status === 'cancelled') return '已取消';
   if (status === 'priority') return '臨時插號';
   if (status === 'overdue') return '過號候補';
   if (status === 'unreported') return '尚未報到';
