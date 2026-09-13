@@ -330,10 +330,6 @@ function PublicDashboard(props: PublicDashboardProps) {
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-primary">
             <Sparkles className="size-3.5" /> 宜蘭智慧候診
           </div>
-          <h1 className="max-w-3xl text-3xl font-extrabold tracking-[-0.045em] sm:text-4xl">
-            不是只看叫到幾號，
-            <span className="text-primary">而是知道還要等多久。</span>
-          </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
             選擇院所與科別，比較候診時間；輸入掛號號碼後即可查看即時預估。
           </p>
@@ -523,7 +519,7 @@ function PublicDashboard(props: PublicDashboardProps) {
                 onClick={searchTicket}
                 className="h-11 rounded-xl sm:col-span-2"
               >
-                查看我的候診預估 <ArrowUpRight data-icon="inline-end" />
+                查看候診預估時間 <ArrowUpRight data-icon="inline-end" />
               </Button>
               <p className="sm:col-span-2 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
                 <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-primary" />
