@@ -1,0 +1,9 @@
+# 部署與還原
+
+目前沿用既有 Sites 專案，不建立替代正式站。盤點基準：Sites v6、HEAD 739b624a84b442356c7248ac0afb57a35550c6e1，七個本地 commits；本機設定的未提交修改不屬該正式版本。
+
+已核對本機 bundle 並在隔離副本保留原 main 七個 commits 與工具 tree refs；原工作目錄的未提交差異另存本機備份，未套用到本 repo。其他 nested 產品不加入本 repo。不得重新初始化原 repo，也不得重寫既有 Sites/GitHub 歷史。一般 Git 備份與還原程序見 [Git 工作流程與備份](WORKFLOW.md)。
+
+還原原型需來源、pnpm-lock.yaml、合成情境、測試、靜態資產、Sites 專案識別與經授權的發布帳號。此原型無正式 DB 或真實醫療 API，因此不存在已驗證的病患資料還原能力。
+
+若未來換到 Cloudflare Workers 或自有伺服器，需在獨立環境重建 vinext/Worker 與替換 Sites 插件整合，完成 UI／模擬／HTTP 驗證後再擬切換；網域與平台 URL 分開處理。這只是遷移方案，未實施。
