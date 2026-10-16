@@ -1,5 +1,7 @@
 # 本機環境
 
+> 2026-10-16 後續驗證更新：[GitHub 新 clone 的實測結果與缺口](GITHUB-INTEGRATION.md)。下文的「本次未安裝／未建置／未推送」是來源準備階段紀錄；最新已執行項目以上述驗證文件為準。
+
 需求以 package.json 為準：Node.js >=22.13.0，使用 pnpm-lock.yaml。不要在 personal-university-os/ 或 medical-wait-time-platform-public/ 執行以下根專案指令。
 
 ```sh

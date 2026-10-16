@@ -11,3 +11,7 @@ GitHub 目標：[LYQjimmy/hou-anxin-yilan-demo](https://github.com/LYQjimmy/hou-
 原始工作目錄另有未提交設定、mock Demo 與獨立 Personal University OS；這些不在本 repo 的 main 或文件分支。未提交 .gitignore、.oxlintrc.json、tsconfig.json 及 .env.example 僅保留本機備份，未暗中套用。
 
 [架構](docs/ARCHITECTURE.md) · [設定](docs/SETUP.md) · [部署／還原](docs/DEPLOYMENT.md) · [協作](CONTRIBUTING.md) · [Git 工作流程](docs/WORKFLOW.md) · [整合驗證](docs/INTEGRATION-STATUS.md)
+
+## GitHub 整合後的實際驗證
+
+2026-10-16 的 GitHub 新 clone、安裝、測試、建置結果與未通過項目，見 [GitHub 整合驗證](docs/GITHUB-INTEGRATION.md)。先前來源準備與歷史階段報告保留原日期語境；不能以舊紀錄代替這次驗證。外部 AI 工具接續與正式部署仍待另外驗證。
