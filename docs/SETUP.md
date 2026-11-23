@@ -1,3 +1,7 @@
+> 2026-11-23 更新：Render Free／Neon Free 的獨立三端 Staging 已完成程式準備及本機 HTTPS／PostgreSQL 驗證，尚未建立雲端資源。以 [部署說明](../DEPLOY_STAGING.md) 與 [交接](handoffs/2026-11-23-render-neon-staging.md) 為最新依據。
+
+> 2026-11-22 更新：三端本機版請使用根目錄 `PHASE3_LOCAL.md`，前端命令為 `npm.cmd run dev:local`，並另啟動 Python API。新 clone 不包含模型權重，需由所有者私下提供。下文保留早期純前端原型的設定紀錄。
+
 # 本機環境
 
 > 2026-10-16 後續驗證更新：[GitHub 新 clone 的實測結果與缺口](GITHUB-INTEGRATION.md)。下文的「本次未安裝／未建置／未推送」是來源準備階段紀錄；最新已執行項目以上述驗證文件為準。

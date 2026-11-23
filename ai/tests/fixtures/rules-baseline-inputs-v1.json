@@ -1,0 +1,4165 @@
+{
+  "estimateFunctionSha256": "eb8214340e8f3f013df09c924c939cc9c807b3a5c94f1be07b210772ac39ee62",
+  "rows": [
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 42,
+      "expected": {
+        "low": 24,
+        "high": 33,
+        "expected": 28.6,
+        "effectiveAhead": 5,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 46,
+      "expected": {
+        "low": 38,
+        "high": 48,
+        "expected": 43,
+        "effectiveAhead": 8,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "peace-united",
+        "name": "星禾聯合醫院",
+        "kind": "地區醫院",
+        "region": "宜蘭縣",
+        "district": "羅東鎮",
+        "department": "家醫科",
+        "doctor": "陳醫師",
+        "serviceTags": [
+          "整合門診",
+          "無障礙服務"
+        ],
+        "address": "羅東鎮北成生活圈",
+        "distanceKm": 2.1,
+        "currentNumber": 52,
+        "baseServiceMinutes": 5.9,
+        "variability": 2.1,
+        "paused": false,
+        "servedToday": 43,
+        "mapX": 58,
+        "mapY": 59,
+        "patients": [
+          {
+            "ticket": 53,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 61,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 62,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.2,
+          7.3,
+          6.1,
+          4.8,
+          4.5,
+          5.5
+        ],
+        "serviceElapsedMinutes": 1.5930000000000002
+      },
+      "ticket": 53,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.7,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "peace-united",
+        "name": "星禾聯合醫院",
+        "kind": "地區醫院",
+        "region": "宜蘭縣",
+        "district": "羅東鎮",
+        "department": "家醫科",
+        "doctor": "陳醫師",
+        "serviceTags": [
+          "整合門診",
+          "無障礙服務"
+        ],
+        "address": "羅東鎮北成生活圈",
+        "distanceKm": 2.1,
+        "currentNumber": 52,
+        "baseServiceMinutes": 5.9,
+        "variability": 2.1,
+        "paused": false,
+        "servedToday": 43,
+        "mapX": 58,
+        "mapY": 59,
+        "patients": [
+          {
+            "ticket": 53,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 61,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 62,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.2,
+          7.3,
+          6.1,
+          4.8,
+          4.5,
+          5.5
+        ],
+        "serviceElapsedMinutes": 1.5930000000000002
+      },
+      "ticket": 58,
+      "expected": {
+        "low": 29,
+        "high": 41,
+        "expected": 34.6,
+        "effectiveAhead": 5,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "peace-united",
+        "name": "星禾聯合醫院",
+        "kind": "地區醫院",
+        "region": "宜蘭縣",
+        "district": "羅東鎮",
+        "department": "家醫科",
+        "doctor": "陳醫師",
+        "serviceTags": [
+          "整合門診",
+          "無障礙服務"
+        ],
+        "address": "羅東鎮北成生活圈",
+        "distanceKm": 2.1,
+        "currentNumber": 52,
+        "baseServiceMinutes": 5.9,
+        "variability": 2.1,
+        "paused": false,
+        "servedToday": 43,
+        "mapX": 58,
+        "mapY": 59,
+        "patients": [
+          {
+            "ticket": 53,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 61,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 62,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.2,
+          7.3,
+          6.1,
+          4.8,
+          4.5,
+          5.5
+        ],
+        "serviceElapsedMinutes": 1.5930000000000002
+      },
+      "ticket": 65,
+      "expected": {
+        "low": 62,
+        "high": 78,
+        "expected": 70,
+        "effectiveAhead": 11,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "morning-light",
+        "name": "月灣社區醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "冬山鄉",
+        "department": "家醫科",
+        "doctor": "王醫師",
+        "serviceTags": [
+          "社區照護",
+          "成人健檢"
+        ],
+        "address": "冬山鄉梅花生活圈",
+        "distanceKm": 3.4,
+        "currentNumber": 19,
+        "baseServiceMinutes": 6.6,
+        "variability": 2.6,
+        "paused": false,
+        "servedToday": 17,
+        "mapX": 18,
+        "mapY": 67,
+        "patients": [
+          {
+            "ticket": 20,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 21,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 22,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 23,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 24,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 25,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 26,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 27,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          8.3,
+          6.9,
+          5.2,
+          4.8,
+          6.1,
+          7.8
+        ],
+        "serviceElapsedMinutes": 2.376
+      },
+      "ticket": 20,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.3,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "morning-light",
+        "name": "月灣社區醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "冬山鄉",
+        "department": "家醫科",
+        "doctor": "王醫師",
+        "serviceTags": [
+          "社區照護",
+          "成人健檢"
+        ],
+        "address": "冬山鄉梅花生活圈",
+        "distanceKm": 3.4,
+        "currentNumber": 19,
+        "baseServiceMinutes": 6.6,
+        "variability": 2.6,
+        "paused": false,
+        "servedToday": 17,
+        "mapX": 18,
+        "mapY": 67,
+        "patients": [
+          {
+            "ticket": 20,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 21,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 22,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 23,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 24,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 25,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 26,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 27,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          8.3,
+          6.9,
+          5.2,
+          4.8,
+          6.1,
+          7.8
+        ],
+        "serviceElapsedMinutes": 2.376
+      },
+      "ticket": 25,
+      "expected": {
+        "low": 31,
+        "high": 45,
+        "expected": 37.8,
+        "effectiveAhead": 5,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "morning-light",
+        "name": "月灣社區醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "冬山鄉",
+        "department": "家醫科",
+        "doctor": "王醫師",
+        "serviceTags": [
+          "社區照護",
+          "成人健檢"
+        ],
+        "address": "冬山鄉梅花生活圈",
+        "distanceKm": 3.4,
+        "currentNumber": 19,
+        "baseServiceMinutes": 6.6,
+        "variability": 2.6,
+        "paused": false,
+        "servedToday": 17,
+        "mapX": 18,
+        "mapY": 67,
+        "patients": [
+          {
+            "ticket": 20,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 21,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 22,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 23,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 24,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 25,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 26,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 27,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          8.3,
+          6.9,
+          5.2,
+          4.8,
+          6.1,
+          7.8
+        ],
+        "serviceElapsedMinutes": 2.376
+      },
+      "ticket": 35,
+      "expected": {
+        "low": 82,
+        "high": 104,
+        "expected": 92.9,
+        "effectiveAhead": 13,
+        "unreportedAhead": 2
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "clear-heart",
+        "name": "青霧復健診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "礁溪鄉",
+        "department": "骨科",
+        "doctor": "蔡醫師",
+        "serviceTags": [
+          "骨科門診",
+          "復健諮詢"
+        ],
+        "address": "礁溪鄉溫泉生活圈",
+        "distanceKm": 2.8,
+        "currentNumber": 27,
+        "baseServiceMinutes": 7.2,
+        "variability": 2.4,
+        "paused": false,
+        "servedToday": 24,
+        "mapX": 72,
+        "mapY": 34,
+        "patients": [
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.4,
+          5.9,
+          5.5,
+          6.7,
+          8.3,
+          8.9
+        ],
+        "serviceElapsedMinutes": 3.24
+      },
+      "ticket": 28,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 1.9,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "clear-heart",
+        "name": "青霧復健診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "礁溪鄉",
+        "department": "骨科",
+        "doctor": "蔡醫師",
+        "serviceTags": [
+          "骨科門診",
+          "復健諮詢"
+        ],
+        "address": "礁溪鄉溫泉生活圈",
+        "distanceKm": 2.8,
+        "currentNumber": 27,
+        "baseServiceMinutes": 7.2,
+        "variability": 2.4,
+        "paused": false,
+        "servedToday": 24,
+        "mapX": 72,
+        "mapY": 34,
+        "patients": [
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.4,
+          5.9,
+          5.5,
+          6.7,
+          8.3,
+          8.9
+        ],
+        "serviceElapsedMinutes": 3.24
+      },
+      "ticket": 33,
+      "expected": {
+        "low": 21,
+        "high": 32,
+        "expected": 26.3,
+        "effectiveAhead": 3,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "clear-heart",
+        "name": "青霧復健診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "礁溪鄉",
+        "department": "骨科",
+        "doctor": "蔡醫師",
+        "serviceTags": [
+          "骨科門診",
+          "復健諮詢"
+        ],
+        "address": "礁溪鄉溫泉生活圈",
+        "distanceKm": 2.8,
+        "currentNumber": 27,
+        "baseServiceMinutes": 7.2,
+        "variability": 2.4,
+        "paused": false,
+        "servedToday": 24,
+        "mapX": 72,
+        "mapY": 34,
+        "patients": [
+          {
+            "ticket": 28,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 29,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 30,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 31,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 32,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 33,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          7.4,
+          5.9,
+          5.5,
+          6.7,
+          8.3,
+          8.9
+        ],
+        "serviceElapsedMinutes": 3.24
+      },
+      "ticket": 46,
+      "expected": {
+        "low": 111,
+        "high": 133,
+        "expected": 122.2,
+        "effectiveAhead": 16,
+        "unreportedAhead": 2
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "north-star",
+        "name": "晴芽兒科診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "五結鄉",
+        "department": "小兒科",
+        "doctor": "許醫師",
+        "serviceTags": [
+          "兒童門診",
+          "友善候診"
+        ],
+        "address": "五結鄉親河生活圈",
+        "distanceKm": 4.1,
+        "currentNumber": 41,
+        "baseServiceMinutes": 6.1,
+        "variability": 2.8,
+        "paused": false,
+        "servedToday": 35,
+        "mapX": 82,
+        "mapY": 50,
+        "patients": [
+          {
+            "ticket": 42,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "unreported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          4.6,
+          4.2,
+          5.5,
+          7.4,
+          8.1,
+          6.9
+        ],
+        "serviceElapsedMinutes": 1.0979999999999999
+      },
+      "ticket": 42,
+      "expected": {
+        "low": 1,
+        "high": 6,
+        "expected": 3.3,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "north-star",
+        "name": "晴芽兒科診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "五結鄉",
+        "department": "小兒科",
+        "doctor": "許醫師",
+        "serviceTags": [
+          "兒童門診",
+          "友善候診"
+        ],
+        "address": "五結鄉親河生活圈",
+        "distanceKm": 4.1,
+        "currentNumber": 41,
+        "baseServiceMinutes": 6.1,
+        "variability": 2.8,
+        "paused": false,
+        "servedToday": 35,
+        "mapX": 82,
+        "mapY": 50,
+        "patients": [
+          {
+            "ticket": 42,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "unreported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          4.6,
+          4.2,
+          5.5,
+          7.4,
+          8.1,
+          6.9
+        ],
+        "serviceElapsedMinutes": 1.0979999999999999
+      },
+      "ticket": 47,
+      "expected": {
+        "low": 23,
+        "high": 37,
+        "expected": 30.3,
+        "effectiveAhead": 4,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "north-star",
+        "name": "晴芽兒科診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "五結鄉",
+        "department": "小兒科",
+        "doctor": "許醫師",
+        "serviceTags": [
+          "兒童門診",
+          "友善候診"
+        ],
+        "address": "五結鄉親河生活圈",
+        "distanceKm": 4.1,
+        "currentNumber": 41,
+        "baseServiceMinutes": 6.1,
+        "variability": 2.8,
+        "paused": false,
+        "servedToday": 35,
+        "mapX": 82,
+        "mapY": 50,
+        "patients": [
+          {
+            "ticket": 42,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "unreported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          4.6,
+          4.2,
+          5.5,
+          7.4,
+          8.1,
+          6.9
+        ],
+        "serviceElapsedMinutes": 1.0979999999999999
+      },
+      "ticket": 52,
+      "expected": {
+        "low": 48,
+        "high": 67,
+        "expected": 57.3,
+        "effectiveAhead": 8,
+        "unreportedAhead": 2
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "sunny-river",
+        "name": "海棠耳鼻喉科",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "蘇澳鎮",
+        "department": "耳鼻喉科",
+        "doctor": "周醫師",
+        "serviceTags": [
+          "耳鼻喉門診",
+          "預約優先"
+        ],
+        "address": "蘇澳鎮港灣生活圈",
+        "distanceKm": 5.2,
+        "currentNumber": 63,
+        "baseServiceMinutes": 4.2,
+        "variability": 1.9,
+        "paused": false,
+        "servedToday": 58,
+        "mapX": 76,
+        "mapY": 74,
+        "patients": [
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 66,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 67,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 68,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 69,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 70,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 71,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 72,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 73,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 74,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 75,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 76,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          2.9,
+          3.8,
+          5.1,
+          5.6,
+          4.8,
+          3.5
+        ],
+        "serviceElapsedMinutes": 1.1340000000000001
+      },
+      "ticket": 64,
+      "expected": {
+        "low": 1,
+        "high": 4,
+        "expected": 1.9,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "sunny-river",
+        "name": "海棠耳鼻喉科",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "蘇澳鎮",
+        "department": "耳鼻喉科",
+        "doctor": "周醫師",
+        "serviceTags": [
+          "耳鼻喉門診",
+          "預約優先"
+        ],
+        "address": "蘇澳鎮港灣生活圈",
+        "distanceKm": 5.2,
+        "currentNumber": 63,
+        "baseServiceMinutes": 4.2,
+        "variability": 1.9,
+        "paused": false,
+        "servedToday": 58,
+        "mapX": 76,
+        "mapY": 74,
+        "patients": [
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 66,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 67,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 68,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 69,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 70,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 71,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 72,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 73,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 74,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 75,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 76,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          2.9,
+          3.8,
+          5.1,
+          5.6,
+          4.8,
+          3.5
+        ],
+        "serviceElapsedMinutes": 1.1340000000000001
+      },
+      "ticket": 69,
+      "expected": {
+        "low": 19,
+        "high": 28,
+        "expected": 23.2,
+        "effectiveAhead": 5,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "sunny-river",
+        "name": "海棠耳鼻喉科",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "蘇澳鎮",
+        "department": "耳鼻喉科",
+        "doctor": "周醫師",
+        "serviceTags": [
+          "耳鼻喉門診",
+          "預約優先"
+        ],
+        "address": "蘇澳鎮港灣生活圈",
+        "distanceKm": 5.2,
+        "currentNumber": 63,
+        "baseServiceMinutes": 4.2,
+        "variability": 1.9,
+        "paused": false,
+        "servedToday": 58,
+        "mapX": 76,
+        "mapY": 74,
+        "patients": [
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 66,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 67,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 68,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 69,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 70,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 71,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 72,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 73,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 74,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 75,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 76,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          2.9,
+          3.8,
+          5.1,
+          5.6,
+          4.8,
+          3.5
+        ],
+        "serviceElapsedMinutes": 1.1340000000000001
+      },
+      "ticket": 77,
+      "expected": {
+        "low": 47,
+        "high": 62,
+        "expected": 54.8,
+        "effectiveAhead": 12,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "banqiao-care",
+        "name": "稻光家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "員山鄉",
+        "department": "家醫科",
+        "doctor": "黃醫師",
+        "serviceTags": [
+          "家庭醫學",
+          "高齡友善"
+        ],
+        "address": "員山鄉深溝生活圈",
+        "distanceKm": 7.6,
+        "currentNumber": 32,
+        "baseServiceMinutes": 5.2,
+        "variability": 1.7,
+        "paused": false,
+        "servedToday": 28,
+        "mapX": 45,
+        "mapY": 72,
+        "patients": [
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.9,
+          6,
+          6.4,
+          5.7,
+          4.5,
+          4
+        ],
+        "serviceElapsedMinutes": 1.8719999999999999
+      },
+      "ticket": 33,
+      "expected": {
+        "low": 1,
+        "high": 4,
+        "expected": 1.9,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "banqiao-care",
+        "name": "稻光家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "員山鄉",
+        "department": "家醫科",
+        "doctor": "黃醫師",
+        "serviceTags": [
+          "家庭醫學",
+          "高齡友善"
+        ],
+        "address": "員山鄉深溝生活圈",
+        "distanceKm": 7.6,
+        "currentNumber": 32,
+        "baseServiceMinutes": 5.2,
+        "variability": 1.7,
+        "paused": false,
+        "servedToday": 28,
+        "mapX": 45,
+        "mapY": 72,
+        "patients": [
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.9,
+          6,
+          6.4,
+          5.7,
+          4.5,
+          4
+        ],
+        "serviceElapsedMinutes": 1.8719999999999999
+      },
+      "ticket": 38,
+      "expected": {
+        "low": 29,
+        "high": 38,
+        "expected": 33.3,
+        "effectiveAhead": 6,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "banqiao-care",
+        "name": "稻光家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "員山鄉",
+        "department": "家醫科",
+        "doctor": "黃醫師",
+        "serviceTags": [
+          "家庭醫學",
+          "高齡友善"
+        ],
+        "address": "員山鄉深溝生活圈",
+        "distanceKm": 7.6,
+        "currentNumber": 32,
+        "baseServiceMinutes": 5.2,
+        "variability": 1.7,
+        "paused": false,
+        "servedToday": 28,
+        "mapX": 45,
+        "mapY": 72,
+        "patients": [
+          {
+            "ticket": 33,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 34,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 35,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 36,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 46,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.9,
+          6,
+          6.4,
+          5.7,
+          4.5,
+          4
+        ],
+        "serviceElapsedMinutes": 1.8719999999999999
+      },
+      "ticket": 49,
+      "expected": {
+        "low": 75,
+        "high": 90,
+        "expected": 82.6,
+        "effectiveAhead": 15,
+        "unreportedAhead": 1
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "lanyang-care",
+        "name": "溪谷康健醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "壯圍鄉",
+        "department": "骨科",
+        "doctor": "吳醫師",
+        "serviceTags": [
+          "骨科門診",
+          "影像檢查"
+        ],
+        "address": "壯圍鄉濱海生活圈",
+        "distanceKm": 1.9,
+        "currentNumber": 46,
+        "baseServiceMinutes": 7.7,
+        "variability": 3.1,
+        "paused": false,
+        "servedToday": 39,
+        "mapX": 61,
+        "mapY": 41,
+        "patients": [
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 52,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 53,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 61,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 62,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          9.2,
+          9.9,
+          8.6,
+          6.5,
+          5.5,
+          6.5
+        ],
+        "serviceElapsedMinutes": 3.4650000000000003
+      },
+      "ticket": 47,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.1,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "lanyang-care",
+        "name": "溪谷康健醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "壯圍鄉",
+        "department": "骨科",
+        "doctor": "吳醫師",
+        "serviceTags": [
+          "骨科門診",
+          "影像檢查"
+        ],
+        "address": "壯圍鄉濱海生活圈",
+        "distanceKm": 1.9,
+        "currentNumber": 46,
+        "baseServiceMinutes": 7.7,
+        "variability": 3.1,
+        "paused": false,
+        "servedToday": 39,
+        "mapX": 61,
+        "mapY": 41,
+        "patients": [
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 52,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 53,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 61,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 62,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          9.2,
+          9.9,
+          8.6,
+          6.5,
+          5.5,
+          6.5
+        ],
+        "serviceElapsedMinutes": 3.4650000000000003
+      },
+      "ticket": 52,
+      "expected": {
+        "low": 40,
+        "high": 56,
+        "expected": 48.3,
+        "effectiveAhead": 6,
+        "unreportedAhead": 0
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "lanyang-care",
+        "name": "溪谷康健醫院",
+        "kind": "區域醫院",
+        "region": "宜蘭縣",
+        "district": "壯圍鄉",
+        "department": "骨科",
+        "doctor": "吳醫師",
+        "serviceTags": [
+          "骨科門診",
+          "影像檢查"
+        ],
+        "address": "壯圍鄉濱海生活圈",
+        "distanceKm": 1.9,
+        "currentNumber": 46,
+        "baseServiceMinutes": 7.7,
+        "variability": 3.1,
+        "paused": false,
+        "servedToday": 39,
+        "mapX": 61,
+        "mapY": 41,
+        "patients": [
+          {
+            "ticket": 47,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 48,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 49,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 50,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 51,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 52,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 53,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 54,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 55,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 56,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 57,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 58,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 59,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 60,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 61,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 62,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 63,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 64,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 65,
+            "status": "reported",
+            "recheckedIn": false
+          }
+        ],
+        "recentDurations": [
+          9.2,
+          9.9,
+          8.6,
+          6.5,
+          5.5,
+          6.5
+        ],
+        "serviceElapsedMinutes": 3.4650000000000003
+      },
+      "ticket": 66,
+      "expected": {
+        "low": 126,
+        "high": 153,
+        "expected": 139.4,
+        "effectiveAhead": 17,
+        "unreportedAhead": 2
+      },
+      "kind": "original-24"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "unreported",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "overdue",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 14,
+        "high": 20,
+        "expected": 17,
+        "effectiveAhead": 3,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "overdue",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "priority",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "priority",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "cancelled",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 32,
+        "high": 40,
+        "expected": 36.2,
+        "effectiveAhead": 7,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "cancelled",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 40,
+        "high": 58,
+        "expected": 49.2,
+        "effectiveAhead": 7,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "called",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "called",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "in_service",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "in_service",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": false,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "completed",
+            "recheckedIn": true
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 1,
+        "high": 5,
+        "expected": 2.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    },
+    {
+      "clinic": {
+        "id": "green-field",
+        "name": "雲杉家庭診所",
+        "kind": "基層診所",
+        "region": "宜蘭縣",
+        "district": "宜蘭市",
+        "department": "家醫科",
+        "doctor": "林醫師",
+        "serviceTags": [
+          "一般門診",
+          "慢性病追蹤"
+        ],
+        "address": "宜蘭市城東生活圈",
+        "distanceKm": 0.8,
+        "currentNumber": 36,
+        "baseServiceMinutes": 4.8,
+        "variability": 1.4,
+        "paused": true,
+        "servedToday": 31,
+        "mapX": 31,
+        "mapY": 44,
+        "patients": [
+          {
+            "ticket": 37,
+            "status": "completed",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 38,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 39,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 40,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 41,
+            "status": "unreported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 42,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 43,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 44,
+            "status": "reported",
+            "recheckedIn": false
+          },
+          {
+            "ticket": 45,
+            "status": "overdue",
+            "recheckedIn": true
+          }
+        ],
+        "recentDurations": [
+          4.8,
+          5.6,
+          5.7,
+          4.9,
+          4,
+          3.8
+        ],
+        "serviceElapsedMinutes": 0.864
+      },
+      "ticket": 37,
+      "expected": {
+        "low": 9,
+        "high": 22,
+        "expected": 15.6,
+        "effectiveAhead": 0,
+        "unreportedAhead": 0
+      },
+      "kind": "boundary"
+    }
+  ]
+}

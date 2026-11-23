@@ -3,11 +3,17 @@ export type QueueStatus =
   | 'unreported'
   | 'overdue'
   | 'priority'
-  | 'cancelled';
+  | 'cancelled'
+  | 'called'
+  | 'in_service'
+  | 'completed';
 
 export type Patient = {
   ticket: number;
   status: QueueStatus;
+  /** Overdue patients can only return to the queue after explicit recheck-in. */
+  recheckedIn?: boolean;
+  callCount?: number;
 };
 
 export type Clinic = {
@@ -57,7 +63,10 @@ export type SimulationEvent =
   | 'cancel'
   | 'overdue'
   | 'priority'
-  | 'pause';
+  | 'pause'
+  | 'recheck'
+  | 'start'
+  | 'complete';
 
 const clinicDefinitions: Omit<
   Clinic,
@@ -222,7 +231,8 @@ function buildPatients(start: number, count: number, seed: number): Patient[] {
     let status: QueueStatus = 'reported';
     if ((index + seed) % 9 === 4) status = 'unreported';
     if ((index + seed) % 13 === 8) status = 'overdue';
-    return { ticket: start + index, status };
+    // Existing preset overdue rows represent patients already in the return queue.
+    return { ticket: start + index, status, recheckedIn: status === 'overdue' };
   });
 }
 
@@ -278,7 +288,7 @@ export function effectiveQueue(clinic: Clinic): Patient[] {
     .filter((patient) => patient.status === 'reported')
     .sort((a, b) => a.ticket - b.ticket);
   const overdue = clinic.patients
-    .filter((patient) => patient.status === 'overdue')
+    .filter((patient) => patient.status === 'overdue' && patient.recheckedIn === true)
     .sort((a, b) => a.ticket - b.ticket);
   const insertionPoint = Math.min(3, reported.length);
   return [
@@ -370,7 +380,7 @@ export function technicalQueueRows(
     .map((patient) => ({
       ...patient,
       prediction:
-        patient.status === 'cancelled'
+        !isWaitingForCall(patient)
           ? null
           : estimateForTicket(clinic, patient.ticket, referenceTime),
     }));
@@ -406,6 +416,7 @@ export function pulseClinic(
     return {
       clinic: {
         ...clinic,
+        patients: finishActivePatients(clinic.patients),
         serviceElapsedMinutes: Math.min(serviceElapsedMinutes, serviceInterval),
       },
     };
@@ -415,9 +426,7 @@ export function pulseClinic(
     clinic: {
       ...clinic,
       currentNumber: called.ticket,
-      patients: clinic.patients.filter(
-        (patient) => patient.ticket !== called.ticket,
-      ),
+      patients: recordCall(clinic.patients, called.ticket),
       recentDurations: [
         ...clinic.recentDurations.slice(-5),
         round1(serviceInterval),
@@ -435,6 +444,7 @@ export function pulseClinic(
 export function simulateEvent(
   clinic: Clinic,
   event: SimulationEvent,
+  ticket?: number,
 ): { clinic: Clinic; message: string } {
   if (event === 'pause') {
     const paused = !clinic.paused;
@@ -450,7 +460,10 @@ export function simulateEvent(
     if (clinic.paused) return { clinic, message: '診間暫停中，無法叫下一號' };
     const queue = effectiveQueue(clinic);
     const called = queue[0];
-    if (!called) return { clinic, message: '目前沒有可叫號的已報到病患' };
+    if (!called) return {
+      clinic: { ...clinic, patients: finishActivePatients(clinic.patients) },
+      message: '目前沒有可叫號的已報到病患',
+    };
     const duration = round1(
       clamp(
         clinic.baseServiceMinutes +
@@ -463,9 +476,7 @@ export function simulateEvent(
       clinic: {
         ...clinic,
         currentNumber: called.ticket,
-        patients: clinic.patients.filter(
-          (patient) => patient.ticket !== called.ticket,
-        ),
+        patients: recordCall(clinic.patients, called.ticket),
         recentDurations: [...clinic.recentDurations.slice(-5), duration],
         serviceElapsedMinutes: 0,
         servedToday: clinic.servedToday + 1,
@@ -476,7 +487,7 @@ export function simulateEvent(
 
   if (event === 'arrival') {
     const arrival = clinic.patients.find(
-      (patient) => patient.status === 'unreported',
+      (patient) => patient.status === 'unreported' && (ticket === undefined || patient.ticket === ticket),
     );
     if (!arrival) return { clinic, message: '目前沒有未報到病患可完成報到' };
     return {
@@ -495,9 +506,11 @@ export function simulateEvent(
   if (event === 'cancel') {
     const candidates = clinic.patients.filter(
       (patient) =>
-        patient.status !== 'priority' && patient.status !== 'cancelled',
+        ['reported', 'unreported', 'overdue', 'priority'].includes(patient.status),
     );
-    const cancelled = candidates[Math.min(3, candidates.length - 1)];
+    const cancelled = ticket === undefined
+      ? candidates[Math.min(3, candidates.length - 1)]
+      : candidates.find((patient) => patient.ticket === ticket);
     if (!cancelled) return { clinic, message: '目前沒有可取消的候診號碼' };
     return {
       clinic: {
@@ -513,16 +526,17 @@ export function simulateEvent(
   }
 
   if (event === 'overdue') {
-    const overdue = effectiveQueue(clinic).find(
-      (patient) => patient.status === 'reported',
-    );
+    const overdue = ticket === undefined
+      ? effectiveQueue(clinic).find((patient) => patient.status === 'reported')
+      : clinic.patients.find((patient) => patient.ticket === ticket &&
+          ['reported', 'priority', 'called'].includes(patient.status));
     if (!overdue) return { clinic, message: '目前沒有可標記過號的病患' };
     return {
       clinic: {
         ...clinic,
         patients: clinic.patients.map((patient) =>
           patient.ticket === overdue.ticket
-            ? { ...patient, status: 'overdue' }
+            ? { ...patient, status: 'overdue', recheckedIn: false }
             : patient,
         ),
       },
@@ -530,8 +544,26 @@ export function simulateEvent(
     };
   }
 
+  if (event === 'recheck' || event === 'start' || event === 'complete') {
+    const candidate = clinic.patients.find((patient) =>
+      (ticket === undefined || patient.ticket === ticket) &&
+      (event === 'recheck' ? patient.status === 'overdue' && !patient.recheckedIn
+        : event === 'start' ? patient.status === 'called'
+          : patient.status === 'called' || patient.status === 'in_service'));
+    if (!candidate) return { clinic, message: '此號碼目前無法進行該狀態變更' };
+    return {
+      clinic: { ...clinic, patients: clinic.patients.map((patient) =>
+        patient.ticket !== candidate.ticket ? patient
+          : event === 'recheck' ? { ...patient, recheckedIn: true }
+            : { ...patient, status: event === 'start' ? 'in_service' : 'completed' }) },
+      message: event === 'recheck' ? `${padTicket(candidate.ticket)} 號重新報到，已加入過號候補`
+        : event === 'start' ? `${padTicket(candidate.ticket)} 號開始看診`
+          : `${padTicket(candidate.ticket)} 號已完成看診`,
+    };
+  }
+
   const nextTicket =
-    Math.max(...clinic.patients.map((patient) => patient.ticket), 0) + 1;
+    Math.max(...clinic.patients.map((patient) => patient.ticket), clinic.currentNumber) + 1;
   return {
     clinic: {
       ...clinic,
@@ -544,11 +576,56 @@ export function simulateEvent(
   };
 }
 
+/** A ticket is an identifier, never proof that a patient has already been called. */
+export function ticketState(clinic: Clinic, ticket: number): QueueStatus | 'unknown' {
+  return clinic.patients.find((patient) => patient.ticket === ticket)?.status ?? 'unknown';
+}
+
+export function isTicketCalled(clinic: Clinic, ticket: number): boolean {
+  return ['called', 'in_service', 'completed'].includes(ticketState(clinic, ticket));
+}
+
+function isWaitingForCall(patient: Patient): boolean {
+  return patient.status === 'reported' || patient.status === 'priority' ||
+    (patient.status === 'overdue' && patient.recheckedIn === true);
+}
+
+function finishActivePatients(patients: Patient[]): Patient[] {
+  return patients.map((patient) => patient.status === 'called' || patient.status === 'in_service'
+    ? { ...patient, status: 'completed' } : patient);
+}
+
+function recordCall(patients: Patient[], ticket: number): Patient[] {
+  return finishActivePatients(patients).map((patient) => patient.ticket === ticket
+    ? { ...patient, status: 'called', callCount: (patient.callCount ?? 0) + 1 }
+    : patient);
+}
+
+export function ticketPresentation(clinic: Clinic, ticket: number): {
+  showEstimate: boolean; label: string; description: string;
+} {
+  const patient = clinic.patients.find((item) => item.ticket === ticket);
+  const status = ticketState(clinic, ticket);
+  const descriptions: Record<QueueStatus | 'unknown', string> = {
+    reported: '已加入候診隊列', priority: '已加入優先候診隊列',
+    unreported: '請先完成報到，報到後才能確認候診順序',
+    overdue: patient?.recheckedIn ? '已重新報到，正在等候回補叫號' : '請重新報到後等候回補叫號',
+    called: '此號碼已叫號，請留意診間通知', in_service: '此號碼正在看診',
+    completed: '此號碼已完成看診', cancelled: '此號碼已取消，不列入候診隊列',
+    unknown: '此情境沒有此號碼的叫號紀錄，請確認院所與掛號號碼',
+  };
+  return { showEstimate: patient ? isWaitingForCall(patient) : false,
+    label: status === 'unknown' ? '查無號碼' : statusLabel(status), description: descriptions[status] };
+}
+
 export function padTicket(ticket: number): string {
   return String(ticket).padStart(3, '0');
 }
 
 export function statusLabel(status: QueueStatus): string {
+  if (status === 'called') return '已叫號';
+  if (status === 'in_service') return '看診中';
+  if (status === 'completed') return '已完成看診';
   if (status === 'cancelled') return '已取消';
   if (status === 'priority') return '臨時插號';
   if (status === 'overdue') return '過號候補';

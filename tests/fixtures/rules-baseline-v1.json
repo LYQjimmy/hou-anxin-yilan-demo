@@ -1,0 +1,30 @@
+{
+  "estimateFunctionSha256": "eb8214340e8f3f013df09c924c939cc9c807b3a5c94f1be07b210772ac39ee62",
+  "note": "Pre-Phase-1 estimateForTicket source (LF) and initial synthetic results; not measured hospital outcomes.",
+  "rows": [
+    {"clinicId":"green-field","ticket":37,"low":1,"high":5,"expected":2.6,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"green-field","ticket":42,"low":24,"high":33,"expected":28.6,"effectiveAhead":5,"unreportedAhead":1},
+    {"clinicId":"green-field","ticket":46,"low":38,"high":48,"expected":43,"effectiveAhead":8,"unreportedAhead":1},
+    {"clinicId":"peace-united","ticket":53,"low":1,"high":5,"expected":2.7,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"peace-united","ticket":58,"low":29,"high":41,"expected":34.6,"effectiveAhead":5,"unreportedAhead":1},
+    {"clinicId":"peace-united","ticket":65,"low":62,"high":78,"expected":70,"effectiveAhead":11,"unreportedAhead":1},
+    {"clinicId":"morning-light","ticket":20,"low":1,"high":5,"expected":2.3,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"morning-light","ticket":25,"low":31,"high":45,"expected":37.8,"effectiveAhead":5,"unreportedAhead":1},
+    {"clinicId":"morning-light","ticket":35,"low":82,"high":104,"expected":92.9,"effectiveAhead":13,"unreportedAhead":2},
+    {"clinicId":"clear-heart","ticket":28,"low":1,"high":5,"expected":1.9,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"clear-heart","ticket":33,"low":21,"high":32,"expected":26.3,"effectiveAhead":3,"unreportedAhead":1},
+    {"clinicId":"clear-heart","ticket":46,"low":111,"high":133,"expected":122.2,"effectiveAhead":16,"unreportedAhead":2},
+    {"clinicId":"north-star","ticket":42,"low":1,"high":6,"expected":3.3,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"north-star","ticket":47,"low":23,"high":37,"expected":30.3,"effectiveAhead":4,"unreportedAhead":1},
+    {"clinicId":"north-star","ticket":52,"low":48,"high":67,"expected":57.3,"effectiveAhead":8,"unreportedAhead":2},
+    {"clinicId":"sunny-river","ticket":64,"low":1,"high":4,"expected":1.9,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"sunny-river","ticket":69,"low":19,"high":28,"expected":23.2,"effectiveAhead":5,"unreportedAhead":0},
+    {"clinicId":"sunny-river","ticket":77,"low":47,"high":62,"expected":54.8,"effectiveAhead":12,"unreportedAhead":1},
+    {"clinicId":"banqiao-care","ticket":33,"low":1,"high":4,"expected":1.9,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"banqiao-care","ticket":38,"low":29,"high":38,"expected":33.3,"effectiveAhead":6,"unreportedAhead":0},
+    {"clinicId":"banqiao-care","ticket":49,"low":75,"high":90,"expected":82.6,"effectiveAhead":15,"unreportedAhead":1},
+    {"clinicId":"lanyang-care","ticket":47,"low":1,"high":5,"expected":2.1,"effectiveAhead":0,"unreportedAhead":0},
+    {"clinicId":"lanyang-care","ticket":52,"low":40,"high":56,"expected":48.3,"effectiveAhead":6,"unreportedAhead":0},
+    {"clinicId":"lanyang-care","ticket":66,"low":126,"high":153,"expected":139.4,"effectiveAhead":17,"unreportedAhead":2}
+  ]
+}

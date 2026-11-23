@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: houanxin-staging
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: feature/render-neon-staging-20261123
+    dockerfilePath: ./deploy/Dockerfile.staging
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 25
+    envVars:
+      - key: HOUANXIN_ENV
+        value: staging
+      - key: HOUANXIN_ENABLE_MANAGEMENT
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: HOUANXIN_HOSPITAL_TOKEN
+        sync: false
+      - key: HOUANXIN_SIMULATION_TOKEN
+        sync: false
+# No database resource: Render's free Postgres expires. Provision a dedicated
+# Neon FREE project separately. Add houanxin-model.b64 as a Render secret file.

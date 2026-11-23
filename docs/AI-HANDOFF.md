@@ -1,3 +1,5 @@
+> 2026-11-23 更新：Render Free／Neon Free 的獨立三端 Staging 已完成程式準備及本機 HTTPS／PostgreSQL 驗證，尚未建立雲端資源。以 [部署說明](../DEPLOY_STAGING.md) 與 [交接](handoffs/2026-11-23-render-neon-staging.md) 為最新依據。
+
 # 跨工具開發交接
 
 文件準備日：2026-10-17（Asia/Taipei）。本頁是所有人類與AI共用的接手入口，與供應商無關；不代表外部工具已授權或本次已commit/push。Repository：[LYQjimmy/hou-anxin-yilan-demo](https://github.com/LYQjimmy/hou-anxin-yilan-demo)。
@@ -34,3 +36,8 @@ Node24執行既有simulation測試，build及lint分別記錄。原19項lint屬b
 | 人工確認 | 具體commit/push/PR/合併/部署核准範圍；沒有核准填待確認 |
 
 實際值、密碼、個資與Token一律不填本文件。停用某個AI不影響Git原碼與這份交接規範。
+
+
+## 2026-11-22 三端與 AI 來源同步
+
+最新功能、驗收、授權與部署限制見 [交接紀錄](handoffs/2026-11-22-phase3-dashboard-sync.md)。模型、資料庫、訓練資料與憑證不提交；最新 GitHub 分支狀態以 PR 為準。

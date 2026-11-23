@@ -1,0 +1,27 @@
+FROM node:24.22.1-bookworm-slim AS frontend
+WORKDIR /build
+RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY app ./app
+COPY components ./components
+COPY lib ./lib
+COPY staging ./staging
+COPY tsconfig.json vite.staging.config.ts ./
+RUN pnpm run build:staging
+
+FROM python:3.12.10-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN groupadd --gid 1000 houanxin && useradd --uid 10001 --gid 1000 --create-home houanxin
+COPY ai/requirements-phase2.txt ai/requirements-phase3.txt /app/ai/
+COPY deploy/requirements-staging.lock /app/deploy/
+RUN pip install --no-cache-dir --require-hashes -r /app/deploy/requirements-staging.lock
+COPY ai/houanxin /app/ai/houanxin
+COPY --from=frontend /build/dist-staging /app/frontend
+ENV PYTHONPATH=/app/ai PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
+USER 10001:1000
+# Render mounts secret files at runtime. Nothing under /etc/secrets is copied
+# into an image layer, published as static assets or fetched from a public URL.
+CMD ["python", "-m", "houanxin.phase3.staging"]

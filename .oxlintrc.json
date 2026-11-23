@@ -23,6 +23,7 @@
     "typeCheck": true
   },
   "ignorePatterns": [
+    "medical-wait-time-platform-public/**",
     ".next/**",
     ".vinext/**",
     "out/**",

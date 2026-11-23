@@ -1,0 +1,10 @@
+[project]
+name = "houanxin-simulator"
+version = "0.1.0"
+description = "Private synthetic outpatient discrete-event simulator; no trained model"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.houanxin]
+data-origin = "synthetic"
+schema-version = "1.0"

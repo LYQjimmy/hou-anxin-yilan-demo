@@ -1,0 +1,6 @@
+# Isolated .venv/phase3 uses the existing Phase 2 numerical packages.
+fastapi==0.162.0
+starlette==1.10.0
+pydantic==2.14.3
+uvicorn==0.54.0
+httpx==0.28.1
