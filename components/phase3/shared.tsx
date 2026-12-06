@@ -11,6 +11,7 @@ import { Cross, ShieldCheck } from 'lucide-react';
 import {
   api,
   LOCAL_API,
+  PUBLIC_REVIEWER,
   post,
   type Clinic,
   type Session,
@@ -264,7 +265,7 @@ export function AuthGate({
     try {
       const result = await api<{ role: string }>('/auth/me');
       setActualRole(result.role);
-      setAuthorized(role === 'hospital' || result.role === role);
+      setAuthorized(PUBLIC_REVIEWER ? result.role === 'reviewer' : role === 'hospital' || result.role === role);
     } catch {
       setAuthorized(false);
     } finally {
@@ -296,6 +297,8 @@ export function AuthGate({
         正在確認管理權限…
       </p>
     );
+  if (!authorized)
+    if (PUBLIC_REVIEWER) return <p className="p3-message" role="status">展示服務尚未連線，請稍後重新整理。公開體驗不需要輸入管理權杖。</p>;
   if (!authorized)
     return (
       <section className="p3-panel p3-login">
@@ -337,6 +340,7 @@ export function AuthGate({
         </form>
       </section>
     );
+  if (PUBLIC_REVIEWER) return <><div className="p3-auth-line"><span>競賽體驗 · 僅可操作三個指定合成場次 · 所有訪客共用展示進度</span></div>{children}</>;
   return (
     <>
       <div className="p3-auth-line">
