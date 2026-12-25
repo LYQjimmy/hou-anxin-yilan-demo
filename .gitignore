@@ -28,18 +28,6 @@ yarn-error.log*
 
 # local environment
 .env*
-
-# deployment and generated files
-.vercel
-next-env.d.ts
-/dist/
-/.wrangler/
-/outputs/
-/work/
-/tmp/
-/.pnpm-store/
-
-# Cross-tool safety: additive rules; tracked source and assets remain tracked.
 !.env.example
 .dev.vars
 .dev.vars.*
@@ -69,13 +57,26 @@ checkpoints/
 *.onnx
 *.h5
 *.safetensors
+
+# deployment and generated files
+.vercel
+next-env.d.ts
+/dist/
+/dist-staging/
+/.wrangler/
+/outputs/
+/work/
+/tmp/
+/.pnpm-store/
+
+# Local/private audit reports must not be bundled as public documentation.
 /docs/github-public-private-audit.md
 /docs/private-file-inventory.md
 /medical-wait-time-platform-public/
 *.tsbuildinfo
 *.log
+.DS_Store
 Thumbs.db
 .idea/
 .vscode/
 private/
-/personal-university-os/

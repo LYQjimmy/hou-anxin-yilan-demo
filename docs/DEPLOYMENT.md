@@ -1,3 +1,7 @@
+> 2026-11-23 更新：Render Free／Neon Free 的獨立三端 Staging 已完成程式準備及本機 HTTPS／PostgreSQL 驗證，尚未建立雲端資源。以 [部署說明](../DEPLOY_STAGING.md) 與 [交接](handoffs/2026-11-23-render-neon-staging.md) 為最新依據。
+
+> 2026-11-22 更新：最新三端仍依賴本機 Python API；完整正式發布需要可執行 Python／LightGBM 且可保存資料的後端託管位置。本次 GitHub 同步不代表正式部署成功，詳見 [交接紀錄](handoffs/2026-11-22-phase3-dashboard-sync.md)。下文保留既有 Sites 原型的部署基準。
+
 # 部署與還原
 
 > 2026-10-16 後續驗證更新：[GitHub 新 clone 的實測結果與缺口](GITHUB-INTEGRATION.md)。下文的「本次未安裝／未建置／未推送」是來源準備階段紀錄；最新已執行項目以上述驗證文件為準。

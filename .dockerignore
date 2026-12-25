@@ -1,0 +1,26 @@
+# Explicit allowlist: Render may place secret files in the build context.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!vite.staging.config.ts
+!app/
+!app/**
+!components/
+!components/**
+!lib/
+!lib/**
+!staging/
+!staging/**
+!deploy/
+!deploy/Dockerfile.staging
+!deploy/requirements-staging.txt
+!deploy/requirements-staging.lock
+!ai/
+!ai/requirements-phase2.txt
+!ai/requirements-phase3.txt
+!ai/houanxin/
+!ai/houanxin/**
+**/__pycache__/**
+**/*.pyc

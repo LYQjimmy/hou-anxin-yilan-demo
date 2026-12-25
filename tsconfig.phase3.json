@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "incremental": false },
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "components/**/*.ts",
+    "components/**/*.tsx",
+    "lib/**/*.ts",
+    "hooks/**/*.ts"
+    ,"staging/**/*.tsx"
+    ,"vite.staging.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "medical-wait-time-platform-public",
+    "outputs",
+    "personal-university-os"
+  ]
+}

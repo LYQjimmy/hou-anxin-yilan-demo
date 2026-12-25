@@ -7,7 +7,11 @@
   },
   "scripts": {
     "dev": "vinext dev",
+    "dev:local": "vite --config vite.phase3.config.ts --host 127.0.0.1 --port 4300 --strictPort",
+    "typecheck:local": "tsc --project tsconfig.phase3.json --noEmit",
+    "test:local": "node --experimental-transform-types tests/phase3-contract.test.mjs && node --experimental-transform-types tests/dashboard-contract.test.mjs",
     "build": "vinext build",
+    "build:staging": "vite build --config vite.staging.config.ts",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "test": "node --experimental-strip-types tests/simulation.test.mjs",
     "lint": "oxlint",
