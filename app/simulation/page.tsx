@@ -14,6 +14,7 @@ import {
 } from '@/components/phase3/shared';
 import {
   api,
+  PUBLIC_REVIEWER,
   padTicket,
   predictionComparison,
   pauseSimulation,
@@ -674,7 +675,7 @@ function SimulationWorkspace() {
               </form>
             </Panel>
             <Panel title="建立預設展示情境">
-              <form className="p3-form" onSubmit={create}>
+              {PUBLIC_REVIEWER ? <p className="p3-muted">請從上方選擇情境 A、B、C。公開體驗共用指定的合成門診，可在模擬控制區重設當前場次；每次重設均保留先前實驗紀錄。</p> : <form className="p3-form" onSubmit={create}>
                 <label>
                   展示情境
                   <select
@@ -709,7 +710,7 @@ function SimulationWorkspace() {
                 <button className="p3-button secondary" disabled={unavailable}>
                   建立場次
                 </button>
-              </form>
+              </form>}
               <div className="p3-actions mt-5">
                 <button
                   className="p3-button secondary"

@@ -124,6 +124,8 @@ export class APIError extends Error {
   }
 }
 declare const __HOUANXIN_API_BASE__: string | undefined;
+declare const __HOUANXIN_PUBLIC_REVIEWER__: boolean | undefined;
+export const PUBLIC_REVIEWER = typeof __HOUANXIN_PUBLIC_REVIEWER__ !== 'undefined' && __HOUANXIN_PUBLIC_REVIEWER__;
 export const API_BASE = typeof __HOUANXIN_API_BASE__ !== 'undefined'
   ? __HOUANXIN_API_BASE__ : 'http://127.0.0.1:8765/api';
 export const LOCAL_API = API_BASE.startsWith('http://127.0.0.1:');

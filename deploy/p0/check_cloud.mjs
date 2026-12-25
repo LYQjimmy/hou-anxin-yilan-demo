@@ -1,0 +1,23 @@
+import fs from 'node:fs/promises';
+import {createHmac,randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+const base='https://houanxin-ai-demo.onrender.com';
+const folder=new URL('../../outputs/p0-sites-20261130/',import.meta.url);
+const secrets=JSON.parse(await fs.readFile(new URL('private/runtime-config.json',folder),'utf8'));
+const token=secrets.HOUANXIN_SIMULATION_TOKEN;
+const headers={Authorization:'Bearer '+token,'X-HouAnxin-Gateway':createHmac('sha256',token).update('houanxin-public-gateway-v1').digest('hex'),'X-HouAnxin-Client':'houanxin-local-v1',Origin:base,'Content-Type':'application/json'};
+const checks=[];
+async function api(path,init={}) {const r=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(60000),...init});assert.equal(r.status,200);return r.json();}
+const sid='demo-green-field';
+const health=await api('/api/health');assert.equal(health.models.lightgbm.status,'loaded');checks.push('pinned LightGBM loaded');
+const before=await api('/api/sessions/'+sid);
+assert.ok(before.patients.some(p=>p.prediction.source==='lightgbm'));
+const body={command_id:randomUUID(),expected_run_id:before.run_id,expected_version:before.state_version,kind:before.paused?'resume':'pause'};
+const path='/api/simulation/sessions/'+sid+'/events';
+const first=await api(path,{method:'POST',headers,body:JSON.stringify(body)});
+const duplicate=await api(path,{method:'POST',headers,body:JSON.stringify(body)});assert.deepEqual(first,duplicate);checks.push('duplicate command idempotent');
+const after=await api('/api/sessions/'+sid);assert.ok(after.state_version>before.state_version);assert.notEqual(after.paused,before.paused);
+assert.ok(after.patients.some(p=>p.prediction.source==='lightgbm'&&p.prediction.state_version===after.state_version));checks.push('event triggers real model predictions');
+const replay=await api('/api/simulation/sessions/'+sid+'/replay-check',{headers});assert.equal(replay.consistent,true);checks.push('event replay consistent');
+const report={checked_at:new Date().toISOString(),data_origin:'synthetic',checks,model:health.models.lightgbm,state:{session_id:sid,run_id:after.run_id,state_version:after.state_version,paused:after.paused}};
+await fs.writeFile(new URL('cloud-backend-acceptance.json',folder),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
