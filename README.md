@@ -125,6 +125,9 @@ pnpm run dev:local
 
 後續優先方向為真實院所合作、合規的資料最小化串接、跨院所模型驗證及預測不確定性評估。公開展示使用免費雲端服務，存在休眠、操作限制與多人共享場次等限制。
 
+## 8. 參賽證明
+<img width="658" height="908" alt="image" src="https://github.com/user-attachments/assets/4f1c0136-f354-4212-9a01-dee612890232" />
+
 ---
 
 **候安心 HouAnXin**｜以可驗證的 AI 與事件模擬，探索更透明的候診體驗。
